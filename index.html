@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Nhiếp Ảnh — Cát Tường</title>
+  <meta name="description" content="Portfolio nhiếp ảnh tĩnh: gallery, about, dịch vụ và liên hệ." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#f6b042}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071026 0%, #071a2a 100%);color:#e6eef6;line-height:1.45}
+    .container{max-width:1100px;margin:40px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#111827,#0ea5a4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    h1{font-size:20px;margin:0}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px}
+    .intro{background:rgba(255,255,255,0.02);padding:28px;border-radius:12px}
+    .intro h2{margin:0 0 10px;font-size:28px}
+    .intro p{color:var(--muted);margin:0 0 16px}
+    .cta{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--accent);color:#0b1220;font-weight:600;text-decoration:none}
+
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{background:rgba(255,255,255,0.03);padding:10px;border-radius:10px;min-width:90px;text-align:center}
+    .stat b{display:block;font-size:18px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .photo{position:relative;overflow:hidden;border-radius:10px;background:#111}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+    .photo:hover img{transform:scale(1.06)}
+    .caption{position:absolute;left:10px;bottom:10px;background:linear-gradient(90deg,rgba(0,0,0,0.6),rgba(0,0,0,0.2));padding:8px 10px;border-radius:8px;font-size:13px}
+
+    /* About + Services */
+    .two-col{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:36px}
+    .card{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+
+    /* Footer / Contact */
+    footer{margin-top:36px;text-align:center;color:var(--muted)}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:10px}
+    .contact-form button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#071022;font-weight:700}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.85);z-index:50}
+    .lightbox img{max-width:92%;max-height:92%;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,0.6)}
+    .close{position:absolute;top:24px;right:24px;background:rgba(255,255,255,0.06);border-radius:8px;padding:8px 10px;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:1000px){.hero{grid-template-columns:1fr} .two-col{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.gallery{grid-template-columns:1fr} .logo{width:48px;height:48px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">CT</div>
+        <div>
+          <h1>Portfolio Nhiếp Ảnh — Cát Tường</h1>
+          <div style="color:var(--muted);font-size:13px">Tự do — Tối giản — Ánh sáng</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#gallery">Gallery</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="intro card">
+        <h2>Chụp khoảnh khắc. Ghi lại câu chuyện.</h2>
+        <p>Chuyên chụp chân dung, phong cảnh và nhiếp ảnh sự kiện. Tập trung ánh sáng, cảm xúc và bố cục để tạo ra hình ảnh có chiều sâu.</p>
+        <a class="cta" href="#contact">Đặt lịch ngay</a>
+
+        <div class="stats">
+          <div class="stat"><b>8+</b><small>năm kinh nghiệm</small></div>
+          <div class="stat"><b>200+</b><small>buổi chụp</small></div>
+          <div class="stat"><b>3</b><small>giải thưởng</small></div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Mini-bio</h3>
+        <p style="color:var(--muted)">Mình là Cát Tường — nhiếp ảnh gia tập trung vào cảm xúc chân thực và ánh sáng tự nhiên. Sử dụng cả máy full-frame và film tùy theo dự án.</p>
+
+        <h4 style="margin-top:14px">Thiết bị chính</h4>
+        <ul style="color:var(--muted);padding-left:18px">
+          <li>Sony A7R IV</li>
+          <li>Canon 5D Mark IV</li>
+          <li>Lens: 35mm f/1.4, 50mm f/1.2, 24-70mm</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="gallery">
+      <h3 style="margin-bottom:12px">Gallery</h3>
+      <div class="gallery">
+        <div class="photo" data-caption="Hoàng hôn trên rừng" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="Hoàng hôn trên rừng">
+          <div class="caption">Hoàng hôn trên rừng</div>
+        </div>
+        <div class="photo" data-caption="Chân dung nữ" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" alt="Chân dung nữ">
+          <div class="caption">Chân dung nữ</div>
+        </div>
+        <div class="photo" data-caption="Thành phố về đêm" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=80" alt="Thành phố về đêm">
+          <div class="caption">Thành phố về đêm</div>
+        </div>
+
+        <div class="photo" data-caption="Sự kiện cưới" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80" alt="Sự kiện cưới">
+          <div class="caption">Sự kiện cưới</div>
+        </div>
+        <div class="photo" data-caption="Phong cảnh miền núi" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1501785888041-3c0f8b1f3c3a?auto=format&fit=crop&w=1200&q=80" alt="Phong cảnh miền núi">
+          <div class="caption">Phong cảnh miền núi</div>
+        </div>
+        <div class="photo" data-caption="Ảnh đường phố" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1467269204594-8b6a7e22a1f5?auto=format&fit=crop&w=1200&q=80" alt="Ảnh đường phố">
+          <div class="caption">Ảnh đường phố</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h3>Về dịch vụ</h3>
+        <p style="color:var(--muted)">Mình cung cấp gói chụp đa dạng: chân dung cá nhân, portfolio, sự kiện, cưới và landscape. Mỗi gói có thể tuỳ chỉnh theo yêu cầu (thời lượng, hậu kỳ, in ấn).</p>
+        <h4>Dịch vụ nổi bật</h4>
+        <ul style="color:var(--muted);padding-left:18px">
+          <li>Chụp chân dung sáng tạo (studio hoặc ngoài trời)</li>
+          <li>Ảnh cưới toàn ngày / bán ngày</li>
+          <li>Workshop nhiếp ảnh và mentoring</li>
+        </ul>
+      </div>
+
+      <aside class="card">
+        <h3>Gói phổ biến</h3>
+        <div style="color:var(--muted)">
+          <strong>Essential Portrait</strong>
+          <p>2 giờ chụp, 20 ảnh chỉnh sửa, 1 địa điểm — 3,500,000 VND</p>
+          <strong>Wedding — Full Day</strong>
+          <p>8-10 giờ, album số, toàn quyền sử dụng ảnh — Liên hệ để báo giá</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="contact" style="margin-top:28px" class="card">
+      <h3>Liên hệ / Đặt lịch</h3>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Cảm ơn! Mẫu này là demo.');">
+        <input type="text" placeholder="Họ và tên" required />
+        <input type="email" placeholder="Email" required />
+        <input type="text" placeholder="Số điện thoại" />
+        <textarea rows="4" placeholder="Mô tả ngắn về yêu cầu của bạn"></textarea>
+        <button type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <footer>
+      <p style="margin-top:18px">© <span id="year"></span> Cát Tường — Nhiếp ảnh gia</p>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="close" onclick="closeLightbox(event)">Đóng ✕</div>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openLightbox(el){
+      var img = el.querySelector('img');
+      var src = img.src.replace(/&w=1200\&q=80$/,'');
+      var lb = document.getElementById('lightbox');
+      var lbimg = document.getElementById('lightbox-img');
+      lbimg.src = img.src;
+      lb.style.display = 'flex';
+    }
+    function closeLightbox(e){
+      // close when clicking overlay or close button
+      if(e.target.id === 'lightbox' || e.target.classList.contains('close')){
+        document.getElementById('lightbox').style.display = 'none';
+        document.getElementById('lightbox-img').src = '';
+      }
+    }
+  </script>
+</body>
+</html>
